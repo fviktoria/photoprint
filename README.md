@@ -10,6 +10,8 @@ Photoprint is a small macOS app that arranges several photos on an A4 or A5 shee
 
 On Windows, you can select a few photos and print them on a single page. I missed that on my Mac, so I made my own alternative to the Windows photo print wizard and added a few extras.
 
+![Photoprint on a Mac: eight wallet-size photos arranged on one A4 page](docs/screenshots/wallet-photos-on-a4.webp)
+
 ## Features
 
 - **Several photos per page:** 1, 2, 4, 6 or 9, or your own number of rows and columns
@@ -20,6 +22,8 @@ On Windows, you can select a few photos and print them on a single page. I misse
 - **Multiple copies** of the same photo on one sheet
 - **Cut lines** for trimming
 - **Live preview** that matches the PDF
+
+![Printing four photos per page, 2 × 2 on A4, in Photoprint](docs/screenshots/four-photos-per-page.webp)
 
 ## Privacy
 
