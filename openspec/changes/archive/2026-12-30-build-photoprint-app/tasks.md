@@ -27,7 +27,7 @@
 - [x] 5.1 Check page sizes, rotated photos, partly filled pages and 50+ photos
 - [x] 5.2 Measure frames in the PDF
 - [x] 5.3 Package the Mac app
-- [x] 5.4 Measure a real print with a ruler (owner)
+- [ ] 5.4 Measure a real print with a ruler (owner)
 
 ## 6. Privacy and hardening
 

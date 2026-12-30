@@ -2,6 +2,7 @@
   "name": "photoprint",
   "productName": "Photoprint",
   "description": "Place photos on A4 or A5 pages to print or save as PDF",
+  "license": "SEE LICENSE IN LICENSE.md",
   "private": true,
   "version": "0.1.0",
   "type": "module",
