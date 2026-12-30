@@ -1,0 +1,9 @@
+schema: spec-driven
+
+context: |
+  Photoprint: a personal macOS desktop app that places photos on A4/A5 pages for PDF export and printing.
+  Tech stack: Electron (electron-vite), TypeScript, React, Tailwind with CSS modules, React Context, pnpm.
+  Conventions: arrow functions, kebab-case file names, named exports only, comments only where the why is non-obvious.
+  No test runner is set up; do not add one without asking.
+  Never commit unless explicitly told to. Conventional commits, no co-author trailer.
+  All page geometry is in millimetres.

@@ -1,0 +1,18 @@
+@reference '../styles/global.css';
+
+.toolbar {
+  @apply col-span-3 flex items-center gap-2 border-b border-line pr-4 pl-24;
+  -webkit-app-region: drag;
+
+  button {
+    -webkit-app-region: no-drag;
+  }
+}
+
+.title {
+  @apply font-semibold;
+}
+
+.summary {
+  @apply ml-2 flex-1 text-quiet tabular-nums;
+}

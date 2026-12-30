@@ -1,0 +1,45 @@
+@reference '../styles/global.css';
+
+.panel {
+  @apply flex min-h-0 flex-col border-l border-line;
+}
+
+.heading {
+  @apply flex h-12 shrink-0 items-center justify-between px-4 font-semibold;
+}
+
+.hint {
+  @apply px-4 text-quiet;
+}
+
+.list {
+  @apply grid min-h-0 flex-1 grid-cols-2 content-start gap-2 overflow-y-auto px-4 pt-1 pb-4;
+}
+
+.item {
+  @apply relative aspect-square rounded-md;
+
+  &[data-dragged='true'] {
+    @apply opacity-40;
+  }
+
+  &[data-over='true'] {
+    @apply outline-2 outline-offset-2 outline-accent outline-dashed;
+  }
+}
+
+.thumbnail {
+  @apply size-full overflow-hidden rounded-md bg-line;
+
+  img {
+    @apply size-full object-cover;
+  }
+
+  &[aria-pressed='true'] {
+    box-shadow: 0 0 0 3px var(--color-accent);
+  }
+}
+
+.copies {
+  @apply pointer-events-none absolute right-1 bottom-1 rounded bg-black/70 px-1.5 text-white tabular-nums;
+}

@@ -1,0 +1,21 @@
+@reference '../styles/global.css';
+
+.panel {
+  @apply overflow-y-auto border-r border-line px-4;
+}
+
+.section {
+  @apply flex flex-col gap-3.5 border-b border-line py-4 last:border-b-0;
+}
+
+.row {
+  @apply flex gap-3;
+}
+
+.hint {
+  @apply text-quiet tabular-nums;
+}
+
+.warning {
+  @apply text-warning;
+}

@@ -1,0 +1,13 @@
+@reference '../styles/global.css';
+
+.button {
+  @apply h-7 rounded-md px-3 font-medium whitespace-nowrap disabled:opacity-45;
+}
+
+.plain {
+  @apply border border-line bg-raised not-disabled:hover:border-quiet;
+}
+
+.primary {
+  @apply bg-accent text-on-accent not-disabled:hover:brightness-110;
+}

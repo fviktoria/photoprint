@@ -1,0 +1,14 @@
+@reference '../styles/global.css';
+
+.page {
+  @apply overflow-hidden;
+  break-inside: avoid;
+
+  &:not(:last-child) {
+    break-after: page;
+  }
+}
+
+.sheet {
+  @apply block size-full;
+}

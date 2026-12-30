@@ -1,0 +1,16 @@
+appId: com.photoprint.app
+productName: Photoprint
+directories:
+  output: dist
+files:
+  - out/**
+  - package.json
+mac:
+  category: public.app-category.photography
+  icon: build/icon.png
+  target: dir
+  # Ad-hoc signature: enough to run on this Mac, not for distribution.
+  identity: "-"
+  hardenedRuntime: false
+electronFuses:
+  grantFileProtocolExtraPrivileges: false

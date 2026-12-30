@@ -1,0 +1,26 @@
+@reference '../styles/global.css';
+
+.settings {
+  @apply flex shrink-0 flex-col gap-3 border-t border-line p-4;
+}
+
+.name {
+  @apply truncate font-semibold;
+}
+
+.row {
+  @apply flex items-end gap-2;
+}
+
+.label,
+.hint {
+  @apply text-quiet;
+}
+
+.slider {
+  @apply mt-1 block w-full accent-accent;
+}
+
+.buttons {
+  @apply grid grid-cols-2 gap-2;
+}

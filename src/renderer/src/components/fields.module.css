@@ -1,0 +1,49 @@
+@reference '../styles/global.css';
+
+.label {
+  @apply mb-1.5 block text-quiet;
+}
+
+.options {
+  @apply flex flex-wrap gap-1;
+}
+
+.option {
+  @apply relative grid h-7 min-w-9 flex-auto place-items-center rounded-md border border-line bg-raised px-2 whitespace-nowrap hover:border-quiet;
+
+  &:has(:checked) {
+    @apply border-accent bg-accent font-medium text-on-accent;
+  }
+
+  &:has(:focus-visible) {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+.radio {
+  @apply absolute inset-0 appearance-none outline-none;
+}
+
+.number {
+  @apply block min-w-0 flex-1;
+}
+
+.inputRow {
+  @apply flex items-center gap-1.5;
+}
+
+.input {
+  @apply h-7 w-full min-w-0 rounded-md border border-line bg-raised px-2 tabular-nums select-text;
+}
+
+.unit {
+  @apply text-quiet;
+}
+
+.checkbox {
+  @apply flex items-center gap-2;
+
+  input {
+    @apply size-3.5 accent-accent;
+  }
+}

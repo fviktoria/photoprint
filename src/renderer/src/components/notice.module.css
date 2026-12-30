@@ -1,0 +1,13 @@
+@reference '../styles/global.css';
+
+.notice {
+  @apply absolute bottom-5 left-1/2 z-10 flex max-w-xl -translate-x-1/2 items-center gap-2 rounded-lg border border-line bg-panel p-2 pl-4 shadow-lg;
+}
+
+.text {
+  @apply mr-2;
+}
+
+.error {
+  @apply mr-2 line-clamp-3 text-warning;
+}

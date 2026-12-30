@@ -1,0 +1,10 @@
+@reference './styles/global.css';
+
+.app {
+  @apply relative grid h-full;
+  grid-template: 52px minmax(0, 1fr) / 264px minmax(0, 1fr) 248px;
+}
+
+.dropTarget {
+  @apply pointer-events-none absolute inset-3 z-20 grid place-items-center rounded-xl border-2 border-dashed border-accent bg-panel/85 text-lg font-semibold;
+}
