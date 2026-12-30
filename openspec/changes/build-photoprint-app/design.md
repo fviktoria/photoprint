@@ -17,6 +17,7 @@ See proposal.md for motivation. Single user, macOS only, no backend. Chromium ca
 - **`sips` for import.** It ships with macOS and reads HEIC, so no native npm module is needed. Each photo gets a full copy (max 3500 px) and a preview copy (max 1400 px) in a temporary folder that is deleted on quit.
 - **`photo://` protocol** serves only that temporary folder; the renderer is sandboxed and has no file access.
 - **`app://` protocol for the interface.** Pages loaded from `file://` can read other files on the Mac; `app://` serves only the built interface.
+- **Unused access is off.** All web permissions are denied, internal messages are accepted only from the app's own page, and Electron switches (fuses) for running as Node or debugging are disabled in the packaged app.
 - **Hidden data removed from the working copies**, because Chromium copies JPEGs into the PDF unchanged.
 - **Crop stored relative to the photo**, not the frame, so it survives layout changes.
 - **Reordering happens in the photo list**, because dragging on the page positions the crop.

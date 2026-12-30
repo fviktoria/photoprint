@@ -14,3 +14,8 @@ mac:
   hardenedRuntime: false
 electronFuses:
   grantFileProtocolExtraPrivileges: false
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true

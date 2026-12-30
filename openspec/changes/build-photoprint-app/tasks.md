@@ -34,3 +34,5 @@
 - [x] 6.1 Remove hidden data from photo copies
 - [x] 6.2 Load the interface through `app://` so it cannot read files
 - [x] 6.3 Delete copies left by a crash
+- [x] 6.4 Deny permissions and check message senders
+- [x] 6.5 Disable unused Electron fuses

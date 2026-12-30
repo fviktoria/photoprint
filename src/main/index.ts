@@ -1,8 +1,10 @@
-import { app, BrowserWindow, dialog, ipcMain, protocol, shell } from 'electron'
+import { app, BrowserWindow, dialog, protocol, shell } from 'electron'
 import type { OutputJob } from '@shared/types'
 import { appScheme, serveApp } from './app-scheme'
+import { handleMessage } from './ipc'
 import { createMenu } from './menu'
 import { printPages, registerOutputHandlers, savePdf } from './output'
+import { denyPermissions } from './permissions'
 import {
   deleteAbandonedCopies,
   deletePhotoCopies,
@@ -21,7 +23,7 @@ const openMainWindow = () => {
 }
 
 const registerHandlers = () => {
-  ipcMain.handle('photos:pick', async () => {
+  handleMessage('photos:pick', async () => {
     if (!mainWindow) return { photos: [], skipped: [] }
     const { filePaths } = await dialog.showOpenDialog(mainWindow, {
       properties: ['openFile', 'multiSelections'],
@@ -29,18 +31,19 @@ const registerHandlers = () => {
     })
     return importPhotos(filePaths)
   })
-  ipcMain.handle('photos:import', (_event, paths: string[]) => importPhotos(paths))
-  ipcMain.handle('output:save-pdf', (_event, job: OutputJob) =>
+  handleMessage('photos:import', (_event, paths: string[]) => importPhotos(paths))
+  handleMessage('output:save-pdf', (_event, job: OutputJob) =>
     mainWindow ? savePdf(mainWindow, job) : { status: 'canceled' }
   )
-  ipcMain.handle('output:print', (_event, job: OutputJob) => printPages(job))
-  ipcMain.handle('file:reveal', (_event, path: string) => shell.showItemInFolder(path))
+  handleMessage('output:print', (_event, job: OutputJob) => printPages(job))
+  handleMessage('file:reveal', (_event, path: string) => shell.showItemInFolder(path))
   registerOutputHandlers()
 }
 
 protocol.registerSchemesAsPrivileged([appScheme, photoScheme])
 
 void app.whenReady().then(() => {
+  denyPermissions()
   serveApp()
   servePhotos()
   deleteAbandonedCopies().catch(console.error)

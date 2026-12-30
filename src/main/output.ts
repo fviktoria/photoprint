@@ -1,7 +1,8 @@
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { app, BrowserWindow, dialog, ipcMain } from 'electron'
+import { app, BrowserWindow, dialog } from 'electron'
 import type { OutputJob, OutputResult } from '@shared/types'
+import { handleMessage, onMessage } from './ipc'
 import { createOutputWindow } from './windows'
 
 type PendingJob = { job: OutputJob; finish: (error?: string) => void }
@@ -10,8 +11,8 @@ const LOAD_TIMEOUT = 120_000
 const pendingJobs = new Map<number, PendingJob>()
 
 export const registerOutputHandlers = () => {
-  ipcMain.handle('output:get-job', (event) => pendingJobs.get(event.sender.id)?.job ?? null)
-  ipcMain.on('output:ready', (event, error?: string) => pendingJobs.get(event.sender.id)?.finish(error))
+  handleMessage('output:get-job', (event) => pendingJobs.get(event.sender.id)?.job ?? null)
+  onMessage('output:ready', (event, error?: string) => pendingJobs.get(event.sender.id)?.finish(error))
 }
 
 const withOutputWindow = async <T>(job: OutputJob, use: (window: BrowserWindow) => Promise<T>) => {
